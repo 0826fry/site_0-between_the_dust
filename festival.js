@@ -10,26 +10,27 @@ window.FESTIVAL = {
   lineup: ["NECK DEEP", "AGAINST THE CURRENT", "BREAKING BENJAMIN", "AS IT IS", "CHASEDAE"],
   introduction: "One night of live rock in an unfinished mall before it comes down.",
   story: [
-    "In the middle of a dense city block, the mall stands unfinished. Its storefronts are empty bays. Between the columns, you can see from one floor to the next.",
-    "A snare hit carries up through the open floors. Guitars echo off the concrete. For one night before demolition, the building belongs to the bands and the crowd."
+    "The mall never opened. Where shop windows should be, rows of concrete columns frame a view straight through the building.",
+    "Before the block is cleared, the bands take over the empty floors for one night. A snare hit travels up the atrium. Guitars echo back from the concrete."
   ],
   schedule: [
-    { title: "Doors", text: "Check back here for the opening time." },
-    { title: "Set times", text: "The running order and set times will be announced together." },
-    { title: "Getting here", text: "The entrance, travel directions and accessible routes will be published before the festival. Please wait for the official entrance details before visiting." }
+    { title: "Doors", text: "Opening time to be announced." },
+    { title: "Set times", text: "Set times and running order to be announced." },
+    { title: "Getting here", text: "Entrance details and accessible routes will be published before the festival." }
   ],
   tickets: {
-    status: "Ticket sales will be announced here.",
-    details: "Prices and the on-sale date are still to be confirmed. The official booking link will appear here when sales open.",
+    status: "Prices and on-sale date to be announced.",
+    details: "The official booking link will appear here when sales open.",
     admission: "Entry requirements and admission instructions will be published with the ticket release.",
     salesUrl: ""
   },
   media: {
     area: {
       file: "seoul.svg",
+      projection: { zoom: 14, column: 13972, row: 6344, extent: 4096, viewBox: [409.367, 1941.151, 3072, 2048] },
       label: "Area map",
       alt: "Street blocks, building footprints and the stream around Dongdaemun, Seoul.",
-      caption: "Dongdaemun, Seoul. Area reference only. No entrance or route is shown.",
+      caption: "Dongdaemun, Seoul. Fictional site location. Entrance unconfirmed.",
       source: "https://www.openstreetmap.org/#map=17/37.566806/127.012389",
       tile: "https://tiles.openfreemap.org/planet/20261122_124456_pt/14/13972/6344.pbf",
       credits: [
@@ -42,7 +43,7 @@ window.FESTIVAL = {
       file: "frame.jpg",
       label: "Site structure",
       alt: "An unfinished concrete frame with repeated open floors and columns.",
-      caption: "Architectural reference. An open frame like the one drawn in type above.",
+      caption: "Architectural reference for the fictional venue.",
       by: "Thea Harrison",
       source: "https://unsplash.com/photos/unfinished-concrete-building-with-repeating-columns-and-floors-LZDtT6gJgZQ"
     }

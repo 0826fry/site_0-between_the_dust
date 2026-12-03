@@ -11,10 +11,10 @@
     return n;
   };
   const formats = {
-    desktop:{view:[0,0,807,707],x:466,y:265,w:425,d:244,a:.273,b:.46,
-      floors:4,step:96,row:11.6,rows:3,front:[.04,.26,.51,.76,.968],side:[.05,.38,.69,.96]},
-    mobile:{view:[0,0,510,387],x:298,y:143,w:276,d:150,a:.222,b:.39,
-      floors:3,step:67,row:10.6,rows:2,front:[.055,.36,.66,.96],side:[.045,.51,.94]}
+    desktop:{view:[0,0,755,699],x:466,y:265,w:425,d:244,a:.273,b:.46,
+      floors:4,step:96,row:12.5,rows:3,front:[.04,.26,.51,.76,.968],side:[.05,.38,.69,.96]},
+    mobile:{view:[0,0,475,381],x:298,y:143,w:276,d:150,a:.222,b:.39,
+      floors:3,step:67,row:11,rows:2,front:[.055,.36,.66,.96],side:[.045,.51,.94]}
   };
   const white='#f1f1eb', pale='#d1d1cb', gray='#a8a8a4', deep='#686865', lime='var(--lime)';
   function render(target,data,mode,record) {
@@ -103,7 +103,7 @@
       const top=y+f*step+levels+1,open=step-levels-2;
       p.front.forEach((u,j)=>{
         if((!mobile&&j===2&&f===1)||(mobile&&j===1&&f===1)) return;
-        const n=j===0?3:mobile?1:j%2?2:3;
+        const n=j===0?3:mobile?2:j%2?2:3;
         const X=x-u*w;
         shaft(posts,X,top-(x-X)*a+2,open-5,n,1+j+f,row*.9,j===0?white:pale,a);
       });
@@ -131,7 +131,7 @@
           band(facade,left,yy-(x-left)*a,l*.34,a,row+.5,2+j,color);
           band(facade,x-l*.35,yy-l*.35*a,l*.35-2,a,row+.5,4+j,color);
         } else if((f===1&&j===0)||(f===floors-1&&j===rows-1)) {
-          const piece=Math.min(row*10.4,l*.45);
+          const piece=Math.min(row*10.4,l*.55);
           const first=f===1?0:l-piece;
           if(first>0)band(facade,left,yy-(x-left)*a,first-5,a,row+.4,3+j,color);
           band(facade,left+first,yy-(x-left-first)*a,piece,a,row+.6,f,lime,f===1?data.venue:data.designation);
@@ -139,23 +139,20 @@
         } else band(facade,left,yy-(x-left)*a,l,a,row+.5,2*f+j,color);
         const full=d*length-(j===1?row*.65:0);
         const split=full*(j===0?.7:.82);
-        const sideColor=f===2&&j===0?lime:j===0?pale:gray;
+        const sideColor=f===2&&j<2?lime:j===0?pale:gray;
         band(facade,x+1,yy,split,-b,row+.2,f+j+2,sideColor);
         const dX=j*1.8+f*1.5, len=full-split-dX;
         band(f===0?facade:loose,x+split+5+dX,yy-split*b+f*1.3,len,-b+.055*f,row,f+3+j,j===1?white:gray);
       }
     }
-    // Loose pieces have their own fall path, independent of the main floors.
+    // The outer edge of the unfinished floors breaks into shorter fragments.
     floor=-2;
     const debris=mobile?[
-      [449,92,45,-.22,0],[431,166,38,-.30,2],[468,179,31,.11,3],
-      [444,239,52,-.18,1],[430,284,38,-.14,1],[413,318,45,.12,2]
+      [421,195,47,-.4,0],[424,264,35,-.43,2],[423,286,24,-.24,3]
     ]:[
-      [694,155,63,-.27,4],[710,172,36,-.34,3],[751,205,34,.2,4],
-      [666,270,83,-.19,0],[689,283,41,-.21,3],[749,301,44,.2,2],
-      [718,359,65,-.24,2],[702,379,37,-.25,5],[748,429,25,.3,3],
-      [692,477,70,.10,0],[675,489,52,.14,2],[745,521,29,.31,1],
-      [656,575,61,-.15,3],[653,591,38,.13,5],[723,621,47,.34,3]
+      [666,271,66,-.42,0],[678,284,37,-.40,3],
+      [697,378,41,-.30,5],[669,482,60,-.24,0],
+      [661,565,46,-.32,3],[662,580,29,-.28,5]
     ];
     debris.forEach(([X,Y,len,angle,k],i)=>band(loose,X,Y,len,angle,row*(i%3===0?1:.87),k,i===3||i===11?lime:i%2?gray:white));
     return svg;
