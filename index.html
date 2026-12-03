@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0c0c0c">
+<title>Festival</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="font" href="assets/fonts/anton-latin-400-normal.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/fonts/inter-latin-wght-normal.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/fonts/ibm-plex-mono-latin-700-normal.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="festival.js"></script>
+<script defer src="structure.js"></script>
+<script defer src="motion.js"></script>
+<script defer src="navigation.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+ <symbol id="pass" viewBox="0 0 24 24"><path d="M2 5H22V9.6a2.4 2.4 0 0 0 0 4.8V19H2v-4.6a2.4 2.4 0 0 0 0-4.8Z" fill="none" stroke="currentColor" stroke-width="1.9"/><path stroke="currentColor" stroke-width="1.8" d="M15 5v3m0 2v4m0 2v3"/></symbol>
+ <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a href="#top" class="wordmark" aria-label="Festival home"><span data-key="short"></span><i class="slashes" aria-hidden="true"></i></a>
+  <nav id="navigation" aria-label="Festival">
+    <a href="#lineup">Lineup</a><a href="#site">The Site</a><a href="#schedule">Schedule</a>
+  </nav>
+  <a class="primary" href="#tickets"><svg aria-hidden="true"><use href="#pass"/></svg>Tickets</a>
+  <button class="nav-toggle" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+</header>
+<main id="main">
+  <div class="intro-stage">
+  <section class="hero" aria-labelledby="festival-title">
+    <div class="hero-copy">
+      <p class="eyebrow" data-key="type"></p>
+      <h1 id="festival-title" class="display"></h1>
+      <div class="facts"><time data-key="dateLabel"></time><span data-key="venue"></span></div>
+      <p data-key="introduction" class="intro"></p>
+    </div>
+    <button class="model" data-dialog="drawing" aria-label="Enlarge the architectural lettering" aria-haspopup="dialog">
+      <span class="drawing" id="hero-drawing"></span>
+      <span class="enlarge"><svg aria-hidden="true"><use href="#expand"/></svg>Enlarge</span>
+    </button>
+    <div class="mobile-links"><a href="#lineup">Lineup</a><a href="#site">The Site</a><a href="#schedule">Schedule</a></div>
+  </section>
+  </div>
+  <section id="lineup" class="lineup paper" aria-labelledby="lineup-title">
+    <div class="lineup-intro">
+      <h2 id="lineup-title"><i class="slashes" aria-hidden="true"></i>Lineup</h2>
+      <div class="lineup-map">
+        <a href="#site" class="map-detail" aria-label="View the area map" data-map-link><img data-media="area" alt="" loading="lazy"></a>
+        <div class="map-credit"></div>
+      </div>
+    </div>
+    <ul class="artists" aria-label="Performing artists"></ul>
+  </section>
+  <section id="site" class="site" aria-labelledby="site-title">
+    <div class="site-gallery">
+      <div class="switches" role="group" aria-label="Explore the site">
+        <button data-show="area" aria-pressed="true" aria-controls="site-visual"></button>
+        <button data-show="structure" aria-pressed="false" aria-controls="site-visual"></button>
+      </div>
+      <div class="building" id="site-visual">
+        <img data-media="area" alt="" loading="lazy">
+        <img data-media="structure" alt="" hidden>
+      </div>
+      <div class="site-caption" aria-live="polite">
+        <p id="caption"></p>
+        <div class="map-credit"></div>
+        <a id="photo-by" target="_blank" rel="noopener" hidden></a>
+      </div>
+    </div>
+    <div class="site-copy">
+      <h2 id="site-title"><i class="slashes" aria-hidden="true"></i>The Site</h2>
+      <h3 data-key="venue"></h3>
+      <p class="designation" data-key="designation"></p>
+      <div id="story"></div>
+      <div class="coordinates" tabindex="-1" id="coordinates">
+        <span class="pair" id="point" data-key="pair"></span>
+        <button class="copy" type="button" aria-label="Copy coordinates">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="7" width="10" height="11"/><path d="M4 13H2V2h10v2"/></svg>
+          <span>Copy</span>
+        </button>
+        <span class="assist" role="status" id="copy-state"></span>
+      </div>
+    </div>
+  </section>
+  <div class="ending">
+  <section id="schedule" class="schedule paper" aria-labelledby="schedule-title">
+    <div><h2 id="schedule-title"><i class="slashes" aria-hidden="true"></i>Schedule</h2>
+    <time data-key="dateLabel"></time>
+    <p data-key="venue"></p></div>
+    <div class="details"></div>
+  </section>
+  <section id="tickets" class="tickets" aria-labelledby="tickets-title">
+    <div class="fragment" aria-hidden="true"></div>
+    <h2 id="tickets-title">Tickets</h2>
+    <div class="ticket-copy"><p data-key="status"></p>
+    <button class="primary" data-dialog="ticket-info"><svg aria-hidden="true"><use href="#pass"/></svg>Ticket information</button></div>
+  </section>
+  </div>
+</main>
+<footer>
+  <a class="wordmark" href="#top" aria-label="Festival home"><span data-key="short"></span><i class="slashes" aria-hidden="true"></i></a>
+  <span class="concept">Fictional festival · Student project</span>
+  <button data-dialog="credits">Map &amp; image credits</button>
+  <a href="#top">Back to top</a>
+</footer>
+<div class="location-rail">
+  <a class="locator" href="#site" aria-label="Locate site" aria-describedby="position-label">
+    <span id="position-label" class="pair" data-key="pair"></span><span class="dash" aria-hidden="true">—</span><strong>Locate site</strong>
+  </a>
+</div>
+<dialog id="ticket-info" aria-labelledby="ticket-heading">
+  <form method="dialog"><button aria-label="Close" class="close" autofocus>×</button></form>
+  <h2 id="ticket-heading">Ticket information</h2>
+  <p class="event-summary"><time data-key="dateLabel"></time><br><span data-key="venue"></span></p>
+  <h3 data-key="status"></h3><p data-key="details"></p><p data-key="admission"></p>
+  <a class="primary" id="ticket-outlet" hidden>Official ticket sales</a>
+  <a class="text-link" href="#schedule">See visit information</a>
+</dialog>
+<dialog id="credits" aria-labelledby="credits-heading">
+  <form method="dialog"><button aria-label="Close" class="close" autofocus>×</button></form>
+  <h2 id="credits-heading">Map &amp; image credits</h2>
+  <p>The map shows the neighborhood around the project coordinates. The building photograph is a reference for a fictional venue.</p>
+  <div class="map-credit"></div>
+  <ul id="photographers"></ul>
+</dialog>
+<dialog id="drawing" aria-labelledby="drawing-label">
+  <div class="drawing-rail"><h2 id="drawing-label" data-key="designation"></h2>
+    <button id="zoom" type="button" aria-pressed="false">Zoom in</button>
+    <form method="dialog"><button aria-label="Close" class="close" autofocus>×</button></form>
+  </div>
+  <div class="canvas" tabindex="0" aria-label="Architectural lettering. Scroll to inspect when enlarged.">
+    <div class="drawing" id="detail-drawing"></div>
+  </div>
+</dialog>
+</body>
+</html>
