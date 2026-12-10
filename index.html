@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Explore the running order, the site and entry rules for SITE 0 at Vantage Galleria. A student festival concept.">
+  <title>SITE 0 // BETWEEN THE DUST</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <button id="home" aria-label="Underground Rock Festival — Home"><span class="cut" aria-hidden="true"></span><span data-f="typeLabel">UNDERGROUND_ROCK_FESTIVAL</span></button>
+    <button id="index" aria-haspopup="dialog"><span>Index</span><svg aria-hidden="true" viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 2h24M0 9h24M0 16h24"/></svg></button>
+  </header>
+  <main>
+    <section id="atlas" aria-label="Festival map">
+      <div id="terrain" aria-hidden="true">
+        <div class="satellite"></div>
+        <div class="blocks"></div>
+        <div class="contours"></div>
+        <div class="grid"></div>
+      </div>
+      <div id="beam" aria-hidden="true"></div>
+      <div class="margins" aria-hidden="true"></div>
+      <div class="intro">
+        <h1>
+          <span class="first"><b data-f="short">SITE 0</b> //</span>
+          <span class="second">BETWEEN</span>
+          <span class="third"><span>THE</span> <span>DUST</span></span>
+        </h1>
+        <div class="when">
+          <time data-f="dateLabel"></time>
+          <span data-f="venueLabel"></span>
+          <span class="designation" data-f="siteLabel"></span>
+        </div>
+      </div>
+      <nav id="zones" aria-label="Explore festival information">
+        <svg id="boundaries" aria-hidden="true">
+          <g id="parcels"></g>
+        </svg>
+        <button class="pin" data-zone="lineup" aria-controls="lineup">
+          <i aria-hidden="true"></i><span>LINEUP<small>schedule // bands</small></span>
+        </button>
+        <button class="pin" data-zone="site" aria-controls="site">
+          <i aria-hidden="true"><svg viewBox="0 0 40 40" fill="#000"><path d="M0 6L14 20 0 34ZM6 0L20 14 34 0ZM40 6L26 20 40 34ZM6 40L20 26 34 40Z"/></svg></i>
+          <span>THE_SITE<small>location_found</small></span>
+        </button>
+        <button class="pin" data-zone="visit" aria-controls="visit">
+          <i aria-hidden="true"></i><span>VISIT_&amp;_TICKETS<small>entry // rules</small></span>
+        </button>
+      </nav>
+      <div class="compass" aria-hidden="true">N<svg viewBox="0 0 30 46"><path d="M15 1 28 43 15 33 2 43Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M15 1V33L2 43Z" fill="currentColor"/></svg></div>
+      <div class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a></div>
+    </section>
+    <aside id="panels" aria-label="Selected festival information" hidden>
+      <nav id="panel-nav" aria-label="Festival sections">
+        <button data-go="lineup" aria-controls="lineup">Lineup</button>
+        <button data-go="site" aria-controls="site">THE_SITE</button>
+        <button data-go="visit" aria-controls="visit">VISIT_&amp;_TICKETS</button>
+      </nav>
+      <section class="panel" id="lineup" aria-labelledby="lineup-heading" hidden>
+        <div class="section-head"><span class="ref" aria-hidden="true"></span>
+          <h2 id="lineup-heading" tabindex="-1">Lineup</h2>
+          <button class="back" aria-label="Close lineup">Close</button>
+        </div>
+        <div class="running-head"><strong>01 // SCHEDULE</strong><span>single_stage</span></div>
+        <p class="band-guide">Select a band for photos and details.</p>
+        <ol class="bands"></ol>
+        <button class="text-link" data-go="visit">Visit &amp; tickets <span aria-hidden="true" class="plus">+</span></button>
+      </section>
+      <section class="panel" id="site" aria-labelledby="site-heading" hidden>
+        <div class="section-head"><span class="ref" aria-hidden="true"></span>
+          <h2 id="site-heading" tabindex="-1">THE_SITE</h2>
+          <button class="back" aria-label="Close site information">Close</button>
+        </div>
+        <div class="place"><strong data-f="venueLabel"></strong><span data-f="siteLabel"></span></div>
+        <div class="view-switch" role="group" aria-label="Site view">
+          <button data-view="structure" aria-pressed="true">Site_structure</button>
+          <button data-view="area" aria-pressed="false">Area_map</button>
+        </div>
+        <figure>
+          <button id="enlarge" aria-label="Enlarge structure photograph" aria-haspopup="dialog">
+            <span id="media">
+              <img id="concrete" src="assets/photos/frame.jpg" alt="">
+              <span class="map" hidden>
+                <img id="seoul" src="assets/photos/seoul.svg" alt="">
+                <span class="marker"><i></i><b data-f="code"></b></span>
+              </span>
+            </span>
+            <svg class="expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+          </button>
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <div id="story"><p class="statement" data-f="demolition"></p></div>
+        <div class="geocode"><span data-f="pair"></span><button id="copy" aria-label="Copy coordinates"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 15H3V3h12v3M8 8h11v11H8z"/></svg><span role="status">Copy</span></button></div>
+        <button class="text-link" data-go="visit">Visit &amp; tickets <span aria-hidden="true" class="plus">+</span></button>
+      </section>
+      <section class="panel" id="visit" aria-labelledby="visit-heading" hidden>
+        <div class="section-head"><span class="ref" aria-hidden="true"></span>
+          <h2 id="visit-heading" tabindex="-1">VISIT_&amp;_TICKETS</h2>
+          <button class="back" aria-label="Close visit information">Close</button>
+        </div>
+        <div class="place"><time data-f="dateLabel"></time><strong data-f="venueLabel"></strong></div>
+        <div class="times"></div>
+        <button class="text-link run-link" data-go="lineup">Full_schedule <span aria-hidden="true" class="plus">+</span></button>
+        <button class="ticket" data-tickets aria-haspopup="dialog">Ticket_information <span aria-hidden="true">+</span></button>
+        <h3 class="rules-heading">ENTRY_AND_SITE_RULES</h3>
+        <dl id="rules"></dl>
+        <button class="text-link" data-locate>View_area_map <span aria-hidden="true" class="plus">+</span></button>
+      </section>
+    </aside>
+  </main>
+  <footer>
+    <button class="locate" data-locate aria-label="Open the area map and project coordinates"><svg viewBox="0 0 28 28" aria-hidden="true" stroke="currentColor" stroke-width="1.6" fill="none"><circle cx="14" cy="14" r="9.5"/><path d="M14 0v9m0 10v9M0 14h9m10 0h9"/><path stroke-width="3" d="M12.5 14h3"/></svg><span data-f="latitude"></span><i>//</i><span data-f="longitude"></span></button>
+    <div class="instruction">
+      <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 5 20 13-9 1 4 8-4 2-4-9-6 6Z"/></svg>
+      <span class="mouse">Move the light. Select a marker.</span><span class="touch">Tap a marker to explore.</span><span class="static">Select a marker to explore.</span>
+    </div>
+  </footer>
+  <dialog id="directory" aria-labelledby="info-title">
+    <form method="dialog"><button class="back" aria-label="Close index" autofocus>Close</button></form>
+    <div class="eyebrow">festival_index</div>
+    <h2 id="info-title" data-f="name"></h2>
+    <div class="place"><time data-f="dateLabel"></time><strong data-f="venueLabel"></strong></div>
+    <p data-f="introduction"></p>
+    <button data-go="lineup" class="index-entry">LINEUP // SCHEDULE <span aria-hidden="true" class="plus">+</span></button>
+    <p id="summary"></p>
+    <button data-go="site" class="index-entry">THE_SITE <span aria-hidden="true" class="plus">+</span></button>
+    <p data-f="designation"></p><button class="locate" data-locate>Area_map</button>
+    <button data-go="visit" class="index-entry">VISIT_&amp;_TICKETS <span aria-hidden="true" class="plus">+</span></button>
+    <p data-f="status"></p>
+    <small>Fictional festival · Student project</small>
+  </dialog>
+  <dialog id="ticket-modal" aria-labelledby="ticket-title">
+    <form method="dialog"><button class="back" aria-label="Close tickets" autofocus>Close</button></form>
+    <div class="eyebrow" data-f="name"></div>
+    <h2 id="ticket-title">Tickets</h2>
+    <div class="place"><time data-f="dateLabel"></time><strong data-f="venueLabel"></strong></div>
+    <p class="status" data-f="status"></p>
+    <p data-f="details"></p>
+    <div class="times"></div><div id="admission"></div>
+    <a class="ticket" id="outlet" target="_blank" rel="noopener" hidden>Official ticket outlet</a>
+    <button data-go="visit" class="index-entry">Entry rules <span aria-hidden="true" class="plus">+</span></button>
+  </dialog>
+  <dialog id="viewer" aria-label="Expanded site view">
+    <form method="dialog"><button class="back" aria-label="Close enlarged view" autofocus>Close</button></form>
+    <div id="large-media"></div><div class="credit"></div>
+  </dialog>
+  <script src="festival.js"></script>
+  <script src="map.js"></script>
+</body>
+</html>
